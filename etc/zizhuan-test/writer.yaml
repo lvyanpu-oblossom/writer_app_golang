@@ -1,0 +1,38 @@
+Name: writer
+Host: 0.0.0.0
+Port: 9000
+Timeout: 900000 #15分钟
+
+Timezone: UTC
+
+MySQLConf:
+  Host: 123.57.68.115
+  Port: 3306
+  Database: PandaWriter
+  User: lf
+  Password: Lf123!@#
+  SSLMode: disable
+  MaxOpenConns: 10
+  MaxIdleConns: 5
+  ConnMaxLifetime: 36000
+
+AuthConf:
+  AccessSecret: "3b4a793b52ef6008ecf050eaa91efcbf"
+  ExpireHours: 500000 # token 有效期
+  TokenType: "Bearer"
+
+APIKey: "CTPPtOrbOhxCNKQ-bqBho7vVSnME-aRNVZLe-_hx4r9"
+
+ModelConf:
+  ModelUrl: "http://123.57.68.115:7009"
+  LongBookModalUrl: "http://123.57.68.115:7001"
+  StoriesModelUrl: "http://123.57.68.115:7004" # 获取故事的模型
+  FuncDeployUrl: "https://zizhuan-zizhuan-yeesofrpvm.cn-shanghai.fcapp.run"
+  AiReoptimizeUrl: "https://sd3b01hnitqkq7brr5g3g.apigateway-cn-beijing.volceapi.com"
+
+AppBaseService:
+  URL: https://appbase-app-appbase-service-mjgmwlgems.cn-shanghai.fcapp.run
+
+WriterService:
+  URL: https://zizhuan-zizhuan-yeesofrpvm.cn-shanghai.fcapp.run 
+

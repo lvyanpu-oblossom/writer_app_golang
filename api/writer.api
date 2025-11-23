@@ -1,0 +1,250 @@
+syntax = "v1"
+
+type WriterEmptyResp {
+}
+
+type (
+    // 作品信息
+    BookInfo {
+        Id        int64  `json:"id"`
+        Name      string `json:"name"`
+        BookType    string `json:"type"` // 小说类型 short 短篇 long 长篇
+        CreatedAt string  `json:"created_at"`
+        UpdatedAt string  `json:"updated_at"`
+        Chapters []ChapterInfo `json:"chapters" optional:"true"` // 章节信息
+        Description string `json:"description" optional:"true"` // 作品简介
+        Status string    `json:"status"` // 状态 短篇无 resource_analysing、chapter_editing、text_generating、text_generated
+        Extra string    `json:"extra" optional:"true"`
+        ChapterOutline string `json:"chapter_outline"` // 章纲
+        PublishStatus  string `json:"publish_status,optional"` // 状态值：under_review 审核中 review_rejected 审核失败 published 发布成功
+        Tags      []string `json:"tags"`       // 标签
+        Cover     string   `json:"cover"`      // 封面图片链接
+        WordCount int64    `json:"word_count"` // 正文字数
+        Comments string    `json:"comments"` // 备注 拒绝原因
+    }
+
+    // 章节信息
+    ChapterInfo {
+        Id        int64  `json:"id"`
+        BookId    int64  `json:"book_id"`
+        Title     string `json:"title"` // 章节标题
+        Content   string `json:"content,optional"` // 纯文本章节内容
+        Order     int64    `json:"order"` // 章节顺序
+        WordCount int64 `json:"word_count"` // 字数
+        CreatedAt string  `json:"created_at"`
+        UpdatedAt string  `json:"updated_at"`
+        RichContent string `json:"rich_content,optional"` // 富文本章节内容
+    }
+
+    // 获取作品列表请求
+    BooksListReq {
+        PublishStatus  string `form:"publish_status,optional"` // 发布状态 unpublished 未发布 published 已发布 空代表全部
+        Type     string `form:"type,optional"` // 作品类型 short 短篇 long 长篇
+        Next     int `form:"next,optional,default=0"`
+        PageSize int `form:"page_size,optional,default=20"` //每页条数
+        Page     int `form:"page,optional"` // 页码
+    }
+
+    // 获取作品列表响应
+    BooksListResp {
+        Books []BookInfo `json:"books"` // 作品列表
+        Next  int        `json:"next"`
+        Total int64      `json:"total"` // 总条数
+        UnpublishedCount int      `json:"unpublished_count"` // 未发布条数
+        PublishedCount int      `json:"published_count"` // 已发布条数
+        TotalCount int      `json:"total_count"` // 全部条数（未计算查询条件的总条数）
+    }
+
+    // 创建作品请求
+    CreateBookReq {
+        BookType    string `json:"type,optional"` // 作品类型 short 短篇 long 长篇
+        BookName string    `json:"name,optional"` // 作品名称
+        // 前端上传txt时直接读取内容 只将文本内容传给后端 {name: '' 自传姓名 source_contents: ['',...] 稿件素材 writing_style:'', 可选 叙事型 imitate_writing_style: '' 可选 模仿文风}
+        Extra map[string]interface{} `json:"extra,optional"`
+    }
+
+    // 创建作品响应
+    CreateBookResp {
+        Book BookInfo `json:"book"`
+    }
+
+    // 获取作品信息请求
+    GetBookReq {
+        BookId string `path:"book_id"`
+        WithChapters bool `form:"with_chapters,optional,default=false"` // 是否携带章节
+    }
+
+    // 获取作品信息响应
+    GetBookResp {
+        Book BookInfo `json:"book"`
+    }
+
+    // 修改作品信息请求
+    UpdateBookReq {
+        BookId string `path:"book_id"`
+        Name string `json:"name,optional"` // 作品名称
+        Extra map[string]interface{} `json:"extra,optional"`
+        Tags      []string `json:"tags,optional"`       // 标签
+        Cover     string   `json:"cover,optional"`      // 封面图片链接
+    }
+
+    // 删除作品请求
+    DeleteBookReq {
+        BookId string `path:"book_id"`
+    }
+
+    // 获取章节列表请求
+    ChaptersListReq {
+        BookId string `path:"book_id"`
+        WithContent bool `form:"with_content,optional,default=false"` // 是否携带章节内容
+    }
+
+    // 获取章节列表响应
+    ChaptersListResp {
+        Chapters []ChapterInfo `json:"chapters"`
+    }
+
+    // 调整章节顺序请求
+    UpdateChaptersOrderReq {
+        BookId string `path:"book_id"`
+        // 章节ID数组，按顺序排列，数组长度必须等于该作品下的章节总数
+        ChapterIds []int64 `json:"chapter_ids" validate:"required,min=1"`
+    }
+
+    // 创建章节请求
+    CreateChapterReq {
+        BookId   string `path:"book_id"`
+        Title    string `json:"title,optional"` // 章节标题
+        Content  string `json:"content,optional"` // 章节内容
+    }
+
+    // 获取章节信息请求
+    GetChapterReq {
+        ChapterId string `path:"chapter_id"`
+    }
+
+    // 获取章节信息响应
+    GetChapterResp {
+        Chapter ChapterInfo `json:"chapter"`
+    }
+
+    // 修改章节请求
+    UpdateChapterReq {
+        ChapterId string `path:"chapter_id"`
+        Title     string `json:"title,optional"` // 章节标题
+        Content   *string `json:"content,optional"` // 章节内容
+        RichContent *string `json:"rich_content,optional"` // 章节富文本内容
+    }
+
+    UpdateChapterResp {
+        UpdatedAt string `json:"updated_at"`
+    }
+
+    // 删除章节请求
+    DeleteChapterReq {
+        BookId int64 `path:"book_id"`
+        ChapterId string `path:"chapter_id"`
+    }
+
+    // 合并匿名用户的作品请求
+    MergeAnonymousBooksReq {
+        AnonymousUserId string `json:"anonymous_user_id"`
+    }
+
+    // 合并匿名用户的作品响应
+    MergeAnonymousBooksResp {
+    }
+
+    GetBookContentReq {
+        BookId int64 `path:"book_id"`
+    }
+
+    // 导入作品请求
+    ImportBookContentReq {
+        Name string `json:"name"`
+        Content string `json:"content"`
+    }
+
+    // 导入作品响应
+    ImportBookContentResp {
+        Book BookInfo `json:"book"`
+    }
+
+    // 更新作品状态请求
+    UpdateBookPublishStatusReq {
+        BookId int64 `path:"book_id"` // 作品ID
+        PublishStatus string `json:"publish_status"` // 发布状态
+        Comments string `json:"comments"` // 备注
+    }
+)
+
+@server(
+    group: writer
+    middleware: AuthMiddleware
+)
+service writer-api {
+    @doc "获取所有作品列表"
+    @handler GetBooksList
+    get /writer/books (BooksListReq) returns (BooksListResp)
+
+    @doc "创建作品"
+    @handler CreateBook
+    post /writer/book/create (CreateBookReq) returns (CreateBookResp)
+
+    @doc "获取作品信息"
+    @handler GetBook
+    get /writer/book/:book_id (GetBookReq) returns (GetBookResp)
+
+    @doc "修改作品信息"
+    @handler UpdateBook
+    patch /writer/book/:book_id (UpdateBookReq) returns (WriterEmptyResp)
+
+    @doc "删除作品"
+    @handler DeleteBook
+    delete /writer/book/:book_id (DeleteBookReq) returns (WriterEmptyResp)
+
+    @doc "获取某作品的章节列表"
+    @handler GetChaptersList
+    get /writer/book/:book_id/chapters (ChaptersListReq) returns (ChaptersListResp)
+
+    @doc "调整某作品的章节顺序"
+    @handler UpdateChaptersOrder
+    post /writer/book/:book_id/chapters/order (UpdateChaptersOrderReq) returns (WriterEmptyResp)
+
+    @doc "创建章节"
+    @handler CreateChapter
+    post /writer/book/:book_id/chapter/create (CreateChapterReq) returns (WriterEmptyResp)
+
+    @doc "查询章节信息"
+    @handler GetChapter
+    get /writer/chapter/:chapter_id (GetChapterReq) returns (GetChapterResp)
+
+    @doc "修改章节的标题或正文"
+    @handler UpdateChapter
+    patch /writer/chapter/:chapter_id (UpdateChapterReq) returns (UpdateChapterResp)
+
+    @doc "删除章节"
+    @handler DeleteChapter
+    delete /writer/chapter/:book_id/:chapter_id (DeleteChapterReq) returns (WriterEmptyResp)
+
+    @doc "合并匿名用户的作品"
+    @handler MergeAnonymousBooks
+    post /writer/merge_anonymous_books (MergeAnonymousBooksReq) returns (WriterEmptyResp)
+
+    @doc "导出作品"
+    @handler ExportBookContent
+    get /writer/book/:book_id/content (GetBookContentReq)
+
+    @doc "导入作品"
+    @handler ImportBookContent
+    post /writer/book/import (ImportBookContentReq)  returns (ImportBookContentResp)
+}
+
+@server(
+    group: writer
+)
+service writer-api {
+    @doc "更新作品状态"
+    @handler UpdateBookPublishStatus
+    post /writer/book/:book_id/publish_status (UpdateBookPublishStatusReq) returns (WriterEmptyResp)
+}

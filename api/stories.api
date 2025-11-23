@@ -1,0 +1,71 @@
+syntax = "v1"
+
+import "writer.api"
+
+type (
+    // 故事列表请求
+    StoriesListReq {
+        Page int64 `form:"page,optional,default=1"` // 页码
+        Limit int64 `form:"limit,optional,default=20"` // 每页条数
+        Name string `form:"name,optional"` // 作品名称模糊查询
+    }
+
+    // 故事列表响应
+    StoriesListResp {
+        Total int64 `json:"total"` // 总条数
+        Data []StoryItem `json:"data"` // 数据列表
+    }
+
+    // 故事项
+    StoryItem {
+        Id string `json:"id"` // 作品ID
+        Name string `json:"name"` // 作品名称
+        Cover string `json:"cover"` // 封面图片链接
+        Tags []string `json:"tags"` // 标签
+        Author string `json:"author"` // 作者
+        CreatedAt int64 `json:"created_at"` // 创建时间（Unix时间戳，毫秒）
+        UpdatedAt int64 `json:"updated_at"` // 更新时间（Unix时间戳，毫秒）
+        Status int64 `json:"status"` // 状态：0未审核 1机审中 2机审失败 3机审拒绝 4机审成功 5审核中 6审核拒绝 7审核通过 8上架中 9上架失败 10上架成功
+        BookType string `json:"book_type"` // 书籍类型
+        Source int8 `json:"source"` // 来源
+        Extra map[string]interface{} `json:"extra"` // 额外信息，键值对结构
+        WordsCount int64 `json:"words_count"` // 字数
+        ChapterCount int64 `json:"chapter_count"` // 总章数
+    }
+
+    // 改写请求
+    RewriteReq {
+        Id string `json:"id"` // 织之作品ID
+    }
+
+    // 改写响应
+    RewriteResp {
+        Book BookInfo `json:"book"` // 书籍详情
+    }
+
+    ZhizhiUploadReq {
+        // 不需要直接声明multipart.File类型
+        FileKey string `form:"file_key"` // 直接用这个file_key当s3的子目录
+        FileType string `form:"file_type"` // 文件类型:image/jpeg,image/png
+    }
+
+    ZhizhiUploadResp {
+        Url string `json:"url"`
+    }
+)
+
+@server(
+    group: stories
+    middleware: AuthMiddleware
+    maxBytes: 3145728 // 限制上传文件大小3MB
+)
+service writer-api {
+    @handler StoriesList
+    get /writer/stories/list (StoriesListReq) returns (StoriesListResp)
+    
+    @handler Rewrite
+    post /writer/stories/rewrite (RewriteReq) returns (RewriteResp)
+
+    @handler ZhizhiUpload
+    post /writer/zhizhi_upload (ZhizhiUploadReq) returns (ZhizhiUploadResp)
+}

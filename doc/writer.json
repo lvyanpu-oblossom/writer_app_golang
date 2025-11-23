@@ -1,0 +1,2822 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "",
+    "version": ""
+  },
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/writer/book/ai/{ai_content_id}": {
+      "patch": {
+        "summary": "事件埋点",
+        "operationId": "EventTrack",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/EventTrackResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ai_content_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/EventTrackReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/ai/{ai_content_id}/like": {
+      "post": {
+        "summary": "AI内容点赞/踩",
+        "operationId": "AiLike",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/AIEmptyResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ai_content_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " AI内容点赞请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LikeReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/create": {
+      "post": {
+        "summary": "创建作品",
+        "operationId": "CreateBook",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateBookResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " 创建作品请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateBookReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    },
+    "/writer/book/{book_id}": {
+      "get": {
+        "summary": "获取作品信息",
+        "operationId": "GetBook",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetBookResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "with_chapters",
+            "description": " 是否携带章节",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          }
+        ],
+        "tags": [
+          "writer"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      },
+      "delete": {
+        "summary": "删除作品",
+        "operationId": "DeleteBook",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WriterEmptyResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 删除作品请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DeleteBookReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      },
+      "patch": {
+        "summary": "修改作品信息",
+        "operationId": "UpdateBook",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WriterEmptyResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 修改作品信息请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateBookReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/chapter_outline": {
+      "post": {
+        "summary": "生成章纲",
+        "operationId": "CreateChapterOutline",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateChapterOutlineResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 创建章纲请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateChapterOutlineReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/chapter_outline_long": {
+      "post": {
+        "summary": "生成章纲Long",
+        "operationId": "CreateChapterOutlineLong",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateChapterOutlineLongResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateChapterOutlineLongReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/chapter_text_long": {
+      "get": {
+        "summary": "获取章纲正文",
+        "operationId": "GetChapterTextLong",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetChapterTextLongResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "debug",
+            "description": " 是否假数据",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/content/{content_id}": {
+      "get": {
+        "operationId": "GetAIContent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetAIContentRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "content_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      },
+      "patch": {
+        "operationId": "SaveAIContent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/SaveAIContentRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "content_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SaveAIContentReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/continuation/{model_name}": {
+      "post": {
+        "summary": "AI续写",
+        "operationId": "AiContinuation",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/AiContentResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "model_name",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " AI续写请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ContinuationReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/expand/{model_name}": {
+      "post": {
+        "summary": "AI扩写",
+        "operationId": "AiExpand",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/AiContentResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "model_name",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " AI扩写请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ExpandReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/get_maintext": {
+      "post": {
+        "operationId": "GetMaintextBatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetMaintextBatchResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GetMaintextBatchReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/get_stories": {
+      "post": {
+        "operationId": "GetStroiesBatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetStroiesBatchResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GetStroiesBatchReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/history/{type}": {
+      "get": {
+        "summary": "AI历史查询",
+        "operationId": "AiHistory",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/HistoryResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": "0"
+          },
+          {
+            "name": "page_size",
+            "description": "每页条数",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": "20"
+          }
+        ],
+        "tags": [
+          "ai"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/inspiration": {
+      "post": {
+        "summary": "AI生成灵感",
+        "operationId": "Inspiration",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/InspirationResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/InspirationReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/main_text": {
+      "post": {
+        "summary": "生成正文",
+        "operationId": "CreateMaintext",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/AiContentResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 创建正文请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateMaintextReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/main_text_batch": {
+      "post": {
+        "summary": "批量生成正文(自传)",
+        "operationId": "CreateMaintextBatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateMaintextBatchResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateMaintextBatchReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/main_text_batch_long": {
+      "post": {
+        "summary": "批量生成正文(长篇)",
+        "operationId": "HandleStepChapterBatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/HandleStepChapterBatchResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/HandleStepChapterBatchReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/main_text_batch_sync": {
+      "post": {
+        "summary": "(同步)批量生成正文(自传)",
+        "operationId": "CreateMaintextBatchSync",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateMaintextBatchResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateMaintextBatchReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/main_text_long": {
+      "post": {
+        "summary": "生成正文Long",
+        "operationId": "CreateMaintextLong",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateMaintextLongResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateMaintextLongReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/outline": {
+      "post": {
+        "summary": "AI大纲",
+        "operationId": "AiOutLine",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/AiContentResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " AI大纲请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OutlineReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/outline/callback": {
+      "post": {
+        "summary": "AI生成篇章回调接口",
+        "operationId": "OutlineCallback",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/OutlineCallbackRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OutlineCallbackReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/polish/{model_name}": {
+      "post": {
+        "summary": "AI润色",
+        "operationId": "AiPolish",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/AiContentResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "model_name",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " AI润色请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PolishReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/stages": {
+      "post": {
+        "summary": "生成故事阶段",
+        "operationId": "Stages",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/StagesRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 故事阶段请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StagesReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/stages/callback": {
+      "post": {
+        "operationId": "StagesCallBack",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/StagesCallBackRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StagesCallBackReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/world_view": {
+      "post": {
+        "summary": "生成世界观",
+        "operationId": "WorldView",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WorldViewRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/WorldViewReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/ai/world_view/callback": {
+      "post": {
+        "operationId": "WorldViewCallBack",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WorldViewCallBackRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/WorldViewCallBackReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/chapter/create": {
+      "post": {
+        "summary": "创建章节",
+        "operationId": "CreateChapter",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WriterEmptyResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 创建章节请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateChapterReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/chapters": {
+      "get": {
+        "summary": "获取某作品的章节列表",
+        "operationId": "GetChaptersList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ChaptersListResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "with_content",
+            "description": " 是否携带章节内容",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          }
+        ],
+        "tags": [
+          "writer"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/chapters/order": {
+      "post": {
+        "summary": "调整某作品的章节顺序",
+        "operationId": "UpdateChaptersOrder",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WriterEmptyResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 调整章节顺序请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateChaptersOrderReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    },
+    "/writer/book/{book_id}/content": {
+      "get": {
+        "summary": "导出作品",
+        "operationId": "ExportBookContent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {}
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    },
+    "/writer/book/{content_id}/ai/chapter_outline/callback": {
+      "post": {
+        "operationId": "CreateChapterOutlineLongCallBack",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateChapterOutlineLongCallBackRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "content_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateChapterOutlineLongCallBackReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/book/{content_id}/ai/main_text/callback": {
+      "post": {
+        "operationId": "CreateTextLongCallBack",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateTextLongCallBackRsp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "content_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateTextLongCallBackReq"
+            }
+          }
+        ],
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/writer/books": {
+      "get": {
+        "summary": "获取所有作品列表",
+        "operationId": "GetBooksList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BooksListResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "description": " 作品类型 short 短篇 long 长篇",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": "0"
+          },
+          {
+            "name": "page_size",
+            "description": "每页条数",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": "20"
+          },
+          {
+            "name": "page",
+            "description": " 页码",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "writer"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/writer/chapter/{book_id}/{chapter_id}": {
+      "delete": {
+        "summary": "删除章节",
+        "operationId": "DeleteChapter",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WriterEmptyResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "chapter_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 删除章节请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DeleteChapterReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    },
+    "/writer/chapter/{chapter_id}": {
+      "get": {
+        "summary": "查询章节信息",
+        "operationId": "GetChapter",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetChapterResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "chapter_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      },
+      "patch": {
+        "summary": "修改章节的标题或正文",
+        "operationId": "UpdateChapter",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UpdateChapterResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "chapter_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 修改章节请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateChapterReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    },
+    "/writer/merge_anonymous_books": {
+      "post": {
+        "summary": "合并匿名用户的作品",
+        "operationId": "MergeAnonymousBooks",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/WriterEmptyResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " 合并匿名用户的作品请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MergeAnonymousBooksReq"
+            }
+          }
+        ],
+        "tags": [
+          "writer"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "AIEmptyResp": {
+      "type": "object",
+      "title": "AIEmptyResp"
+    },
+    "AiContentResp": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": " 流模式最后一条数据会多返回id字段即为当前ai内容的contentId"
+        }
+      },
+      "title": "AiContentResp",
+      "required": [
+        "content"
+      ]
+    },
+    "BookInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "description": " 小说类型 short 短篇 long 长篇"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChapterInfo"
+          },
+          "description": " 章节信息"
+        },
+        "description": {
+          "type": "string",
+          "description": " 作品简介"
+        },
+        "status": {
+          "type": "string",
+          "description": " 状态 短篇无 resource_analysing、chapter_editing、text_generating、text_generated"
+        },
+        "extra": {
+          "type": "string"
+        },
+        "chapter_outline": {
+          "type": "string",
+          "description": " 章纲"
+        }
+      },
+      "title": "BookInfo",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "created_at",
+        "updated_at",
+        "chapters",
+        "true",
+        "description",
+        "status",
+        "extra",
+        "chapter_outline"
+      ]
+    },
+    "BooksListReq": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": " 作品类型 short 短篇 long 长篇"
+        },
+        "next": {
+          "type": "integer",
+          "format": "int32",
+          "default": "0"
+        },
+        "page_size": {
+          "type": "integer",
+          "format": "int32",
+          "default": "20",
+          "description": "每页条数"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 页码"
+        }
+      },
+      "title": "BooksListReq"
+    },
+    "BooksListResp": {
+      "type": "object",
+      "properties": {
+        "books": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BookInfo"
+          },
+          "description": " 作品列表"
+        },
+        "next": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "total": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 总条数"
+        }
+      },
+      "title": "BooksListResp",
+      "required": [
+        "books",
+        "next",
+        "total"
+      ]
+    },
+    "ChapterInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "book_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "title": {
+          "type": "string",
+          "description": " 章节标题"
+        },
+        "content": {
+          "type": "string",
+          "description": " 纯文本章节内容"
+        },
+        "order": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 章节顺序"
+        },
+        "word_count": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 字数"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "rich_content": {
+          "type": "string",
+          "description": " 富文本章节内容"
+        }
+      },
+      "title": "ChapterInfo",
+      "required": [
+        "id",
+        "book_id",
+        "title",
+        "order",
+        "word_count",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "ChapterItem": {
+      "type": "object",
+      "properties": {
+        "Number": {
+          "type": "string",
+          "description": "第几章"
+        },
+        "Title": {
+          "type": "string",
+          "description": "章节标题"
+        },
+        "Summary": {
+          "type": "string",
+          "description": "章纲"
+        }
+      },
+      "title": "ChapterItem",
+      "required": [
+        "Number",
+        "Title",
+        "Summary"
+      ]
+    },
+    "ChapterTextInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "chapter": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "like": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "title": "ChapterTextInfo",
+      "required": [
+        "id",
+        "chapter",
+        "text",
+        "like",
+        "status"
+      ]
+    },
+    "ChaptersListReq": {
+      "type": "object",
+      "properties": {
+        "with_content": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false",
+          "description": " 是否携带章节内容"
+        }
+      },
+      "title": "ChaptersListReq"
+    },
+    "ChaptersListResp": {
+      "type": "object",
+      "properties": {
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChapterInfo"
+          }
+        }
+      },
+      "title": "ChaptersListResp",
+      "required": [
+        "chapters"
+      ]
+    },
+    "CharacterItem": {
+      "type": "object",
+      "properties": {
+        "Number": {
+          "type": "string",
+          "description": "第几章"
+        },
+        "Name": {
+          "type": "string",
+          "description": "角色名称"
+        },
+        "personality": {
+          "type": "string",
+          "description": "角色个性"
+        },
+        "language_style": {
+          "type": "string",
+          "description": "语言风格"
+        }
+      },
+      "title": "CharacterItem",
+      "required": [
+        "Number",
+        "Name",
+        "personality",
+        "language_style"
+      ]
+    },
+    "ContinuationReq": {
+      "type": "object",
+      "properties": {
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型 short 短篇"
+        },
+        "chapter_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "chapter_content": {
+          "type": "string",
+          "description": " 章节内容"
+        },
+        "continuation_position": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 光标在纯文本格式内容的位置索引"
+        },
+        "next_story": {
+          "type": "string",
+          "description": "下文情节"
+        },
+        "write_request": {
+          "type": "string",
+          "description": " 写作要求"
+        },
+        "length": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 1为short，2为middle，3为long"
+        },
+        "stream": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 是否流式返回"
+        },
+        "pre_generate_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 上次生成的id"
+        }
+      },
+      "title": "ContinuationReq",
+      "required": [
+        "chapter_id",
+        "chapter_content",
+        "continuation_position",
+        "next_story",
+        "write_request",
+        "length",
+        "stream"
+      ]
+    },
+    "CreateBookReq": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": " 作品类型 short 短篇 long 长篇"
+        },
+        "name": {
+          "type": "string",
+          "description": " 作品名称"
+        },
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface"
+        }
+      },
+      "title": "CreateBookReq"
+    },
+    "CreateBookResp": {
+      "type": "object",
+      "properties": {
+        "book": {
+          "$ref": "#/definitions/BookInfo"
+        }
+      },
+      "title": "CreateBookResp",
+      "required": [
+        "book"
+      ]
+    },
+    "CreateChapterOutlineLongCallBackReq": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        },
+        "status": {
+          "type": "string",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "CreateChapterOutlineLongCallBackReq",
+      "required": [
+        "data",
+        "status"
+      ]
+    },
+    "CreateChapterOutlineLongCallBackRsp": {
+      "type": "object",
+      "title": "CreateChapterOutlineLongCallBackRsp"
+    },
+    "CreateChapterOutlineLongReq": {
+      "type": "object",
+      "properties": {
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型"
+        },
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        },
+        "debug": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        }
+      },
+      "title": "CreateChapterOutlineLongReq"
+    },
+    "CreateChapterOutlineLongResp": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "status": {
+          "type": "string",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "CreateChapterOutlineLongResp",
+      "required": [
+        "content",
+        "id",
+        "status"
+      ]
+    },
+    "CreateChapterOutlineReq": {
+      "type": "object",
+      "properties": {
+        "stream": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "true"
+        },
+        "outline": {
+          "type": "string",
+          "description": "大纲"
+        },
+        "simple_background": {
+          "type": "string",
+          "description": " 背景简介"
+        },
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型 short 短篇 long 长篇"
+        },
+        "parent_input_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 父任务id 如果大纲id有的话"
+        },
+        "pre_generate_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 重新生成时传入上次ai生成内容的id"
+        }
+      },
+      "title": "CreateChapterOutlineReq",
+      "required": [
+        "outline"
+      ]
+    },
+    "CreateChapterOutlineResp": {
+      "type": "object",
+      "properties": {
+        "Chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChapterItem"
+          }
+        }
+      },
+      "title": "CreateChapterOutlineResp",
+      "required": [
+        "Chapters"
+      ]
+    },
+    "CreateChapterReq": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": " 章节标题"
+        },
+        "content": {
+          "type": "string",
+          "description": " 章节内容"
+        }
+      },
+      "title": "CreateChapterReq"
+    },
+    "CreateMaintextBatchReq": {
+      "type": "object",
+      "properties": {
+        "stories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/map[string]interface"
+          }
+        },
+        "ext_body": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        },
+        "book_type": {
+          "type": "string",
+          "description": " 小说类型"
+        }
+      },
+      "title": "CreateMaintextBatchReq",
+      "required": [
+        "stories",
+        "book_type"
+      ]
+    },
+    "CreateMaintextBatchResp": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 启动任务成功"
+        }
+      },
+      "title": "CreateMaintextBatchResp",
+      "required": [
+        "success"
+      ]
+    },
+    "CreateMaintextLongReq": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 生成第几章\t必填"
+        },
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型"
+        },
+        "debug": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        }
+      },
+      "title": "CreateMaintextLongReq",
+      "required": [
+        "number"
+      ]
+    },
+    "CreateMaintextLongResp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "content": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "CreateMaintextLongResp",
+      "required": [
+        "id",
+        "content",
+        "status"
+      ]
+    },
+    "CreateMaintextReq": {
+      "type": "object",
+      "properties": {
+        "chapter": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChapterItem"
+          },
+          "description": " 章纲json"
+        },
+        "outline": {
+          "type": "string",
+          "description": "大纲"
+        },
+        "Character_Settings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CharacterItem"
+          },
+          "description": " 角色信息"
+        },
+        "text_prev": {
+          "type": "string",
+          "description": " ai生成的上一章正文 从第2章起生成时都要传入"
+        },
+        "write_demand": {
+          "type": "string",
+          "description": " 写作要求"
+        },
+        "Number": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 生成第几章\t必填"
+        },
+        "ext_body": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 扩展信息"
+        },
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型 short 短篇 long 长篇"
+        },
+        "parent_input_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 父任务id 如果章纲id有的话"
+        },
+        "pre_generate_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 重新生成时传入上次ai生成内容的id"
+        }
+      },
+      "title": "CreateMaintextReq",
+      "required": [
+        "chapter",
+        "Number"
+      ]
+    },
+    "CreateTextLongCallBackReq": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        },
+        "status": {
+          "type": "string",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "CreateTextLongCallBackReq",
+      "required": [
+        "data",
+        "status"
+      ]
+    },
+    "CreateTextLongCallBackRsp": {
+      "type": "object",
+      "title": "CreateTextLongCallBackRsp"
+    },
+    "DeleteBookReq": {
+      "type": "object",
+      "title": "DeleteBookReq"
+    },
+    "DeleteChapterReq": {
+      "type": "object",
+      "title": "DeleteChapterReq"
+    },
+    "EventTrackReq": {
+      "type": "object",
+      "properties": {
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 扩展信息 `applied`  是否应用"
+        }
+      },
+      "title": "EventTrackReq",
+      "required": [
+        "extra"
+      ]
+    },
+    "EventTrackResp": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 启动任务成功"
+        }
+      },
+      "title": "EventTrackResp",
+      "required": [
+        "success"
+      ]
+    },
+    "ExpandReq": {
+      "type": "object",
+      "properties": {
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型 short 短篇 long 长篇"
+        },
+        "content": {
+          "type": "string",
+          "description": " 扩写内容"
+        },
+        "write_request": {
+          "type": "string",
+          "description": " 写作要求"
+        },
+        "stream": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 是否流式返回"
+        },
+        "length": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 1为short，2为middle，3为long"
+        },
+        "pre_generate_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 上次生成的id"
+        }
+      },
+      "title": "ExpandReq",
+      "required": [
+        "content",
+        "write_request",
+        "stream",
+        "length"
+      ]
+    },
+    "GetAIContentReq": {
+      "type": "object",
+      "title": "GetAIContentReq"
+    },
+    "GetAIContentRsp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "chapter": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "like": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "title": "GetAIContentRsp",
+      "required": [
+        "id",
+        "chapter",
+        "text",
+        "like",
+        "status"
+      ]
+    },
+    "GetBookContentReq": {
+      "type": "object",
+      "title": "GetBookContentReq"
+    },
+    "GetBookReq": {
+      "type": "object",
+      "properties": {
+        "with_chapters": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false",
+          "description": " 是否携带章节"
+        }
+      },
+      "title": "GetBookReq"
+    },
+    "GetBookResp": {
+      "type": "object",
+      "properties": {
+        "book": {
+          "$ref": "#/definitions/BookInfo"
+        }
+      },
+      "title": "GetBookResp",
+      "required": [
+        "book"
+      ]
+    },
+    "GetChapterReq": {
+      "type": "object",
+      "title": "GetChapterReq"
+    },
+    "GetChapterResp": {
+      "type": "object",
+      "properties": {
+        "chapter": {
+          "$ref": "#/definitions/ChapterInfo"
+        }
+      },
+      "title": "GetChapterResp",
+      "required": [
+        "chapter"
+      ]
+    },
+    "GetChapterTextLongReq": {
+      "type": "object",
+      "properties": {
+        "debug": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false",
+          "description": " 是否假数据"
+        }
+      },
+      "title": "GetChapterTextLongReq"
+    },
+    "GetChapterTextLongResp": {
+      "type": "object",
+      "properties": {
+        "chapter_texts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChapterTextInfo"
+          }
+        }
+      },
+      "title": "GetChapterTextLongResp",
+      "required": [
+        "chapter_texts"
+      ]
+    },
+    "GetMaintextBatchReq": {
+      "type": "object",
+      "properties": {
+        "stories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "GetMaintextBatchReq",
+      "required": [
+        "stories"
+      ]
+    },
+    "GetMaintextBatchResp": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 启动任务成功"
+        }
+      },
+      "title": "GetMaintextBatchResp",
+      "required": [
+        "success"
+      ]
+    },
+    "GetStroiesBatchReq": {
+      "type": "object",
+      "properties": {
+        "stories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/map[string]interface"
+          }
+        }
+      },
+      "title": "GetStroiesBatchReq",
+      "required": [
+        "stories"
+      ]
+    },
+    "GetStroiesBatchResp": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 启动任务成功"
+        }
+      },
+      "title": "GetStroiesBatchResp",
+      "required": [
+        "success"
+      ]
+    },
+    "HandleStepChapterBatchReq": {
+      "type": "object",
+      "properties": {
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "HandleStepChapterBatchReq",
+      "required": [
+        "extra"
+      ]
+    },
+    "HandleStepChapterBatchResp": {
+      "type": "object",
+      "properties": {
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "HandleStepChapterBatchResp",
+      "required": [
+        "extra"
+      ]
+    },
+    "HistoryItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "book_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "model_name": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string",
+          "description": " 模型产生的内容"
+        },
+        "like": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 0无，1-like， 2-dislike"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "update_at": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "string",
+          "description": " 额外信息"
+        }
+      },
+      "title": "HistoryItem",
+      "required": [
+        "id",
+        "book_id",
+        "model_name",
+        "content",
+        "like",
+        "created_at",
+        "update_at",
+        "extra"
+      ]
+    },
+    "HistoryReq": {
+      "type": "object",
+      "properties": {
+        "next": {
+          "type": "integer",
+          "format": "int32",
+          "default": "0"
+        },
+        "page_size": {
+          "type": "integer",
+          "format": "int32",
+          "default": "20",
+          "description": "每页条数"
+        }
+      },
+      "title": "HistoryReq"
+    },
+    "HistoryResp": {
+      "type": "object",
+      "properties": {
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HistoryItem"
+          }
+        },
+        "next": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "HistoryResp",
+      "required": [
+        "history",
+        "next"
+      ]
+    },
+    "InspirationReq": {
+      "type": "object",
+      "title": "InspirationReq"
+    },
+    "InspirationResp": {
+      "type": "object",
+      "properties": {
+        "inspiration": {
+          "type": "string"
+        }
+      },
+      "title": "InspirationResp",
+      "required": [
+        "inspiration"
+      ]
+    },
+    "LikeReq": {
+      "type": "object",
+      "properties": {
+        "like": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 0-无，1-like，2-dislike"
+        }
+      },
+      "title": "LikeReq",
+      "required": [
+        "like"
+      ]
+    },
+    "MergeAnonymousBooksReq": {
+      "type": "object",
+      "properties": {
+        "anonymous_user_id": {
+          "type": "string"
+        }
+      },
+      "title": "MergeAnonymousBooksReq",
+      "required": [
+        "anonymous_user_id"
+      ]
+    },
+    "MergeAnonymousBooksResp": {
+      "type": "object",
+      "title": "MergeAnonymousBooksResp"
+    },
+    "ModelContent": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "like": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 0-无，1-like，2-dislike"
+        }
+      },
+      "title": "ModelContent",
+      "required": [
+        "content",
+        "like"
+      ]
+    },
+    "ModelName": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "title": "ModelName",
+      "required": [
+        "name"
+      ]
+    },
+    "OutlineCallbackData": {
+      "type": "object",
+      "properties": {
+        "story_character_data": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 世界内部数据结构信息，不展示给用户"
+        },
+        "world_data": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 世界内部数据结构信息，不展示给用户"
+        },
+        "engine_data": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 推理引擎内部数据结构信息，不展示给用户"
+        },
+        "section_outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SectionInfo"
+          },
+          "description": " 所有卷纲（包含当前卷纲的角色卡信息）"
+        }
+      },
+      "title": "OutlineCallbackData"
+    },
+    "OutlineCallbackReq": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": " failed/success, web端判断failed则认为该次生成失败"
+        },
+        "data": {
+          "$ref": "#/definitions/OutlineCallbackData"
+        }
+      },
+      "title": "OutlineCallbackReq"
+    },
+    "OutlineCallbackRsp": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "format": "boolean"
+        }
+      },
+      "title": "OutlineCallbackRsp",
+      "required": [
+        "success"
+      ]
+    },
+    "OutlineReq": {
+      "type": "object",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": " [题材、情节。。。] 等标签放一个字段里"
+        },
+        "custom_demand": {
+          "type": "string",
+          "description": " 自定义需求"
+        },
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型 short 短篇 long 长篇"
+        },
+        "pre_generate_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " ai重新生成内容时传入上次生成的ai内容id"
+        },
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 扩展信息 { stream: false  是否流模式, perspective: 'first'/'third'  第一人称/第三人称}"
+        }
+      },
+      "title": "OutlineReq"
+    },
+    "PolishReq": {
+      "type": "object",
+      "properties": {
+        "book_type": {
+          "type": "string",
+          "default": "short",
+          "description": " 小说类型"
+        },
+        "content": {
+          "type": "string",
+          "description": " 润色内容"
+        },
+        "rewrite_type": {
+          "type": "string",
+          "description": " 灵异悬疑等类型...... 不传表示自定义"
+        },
+        "prompt": {
+          "type": "string",
+          "description": " 自定义润色指令"
+        },
+        "shot": {
+          "type": "string",
+          "description": " 自定义润色模仿示例"
+        },
+        "stream": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 是否流式返回"
+        },
+        "pre_generate_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 上次生成的id"
+        }
+      },
+      "title": "PolishReq",
+      "required": [
+        "content",
+        "stream"
+      ]
+    },
+    "SaveAIContentReq": {
+      "type": "object",
+      "properties": {
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "SaveAIContentReq"
+    },
+    "SaveAIContentRsp": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 故事的所有阶段描述"
+        }
+      },
+      "title": "SaveAIContentRsp",
+      "required": [
+        "success"
+      ]
+    },
+    "SectionInfo": {
+      "type": "object",
+      "properties": {
+        "outline": {
+          "type": "string",
+          "description": " 拼接好的内容"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/map[string]interface"
+          },
+          "description": " PlayerData数组"
+        }
+      },
+      "title": "SectionInfo",
+      "required": [
+        "outline",
+        "characters"
+      ]
+    },
+    "StagesCallBackReq": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        },
+        "status": {
+          "type": "string",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "StagesCallBackReq",
+      "required": [
+        "data",
+        "status"
+      ]
+    },
+    "StagesCallBackRsp": {
+      "type": "object",
+      "title": "StagesCallBackRsp"
+    },
+    "StagesReq": {
+      "type": "object",
+      "properties": {
+        "world_setting": {
+          "type": "string"
+        },
+        "debug": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false",
+          "description": " 是否返回假数据"
+        }
+      },
+      "title": "StagesReq",
+      "required": [
+        "world_setting"
+      ]
+    },
+    "StagesRsp": {
+      "type": "object",
+      "properties": {
+        "story_sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": " 故事的所有阶段描述"
+        }
+      },
+      "title": "StagesRsp",
+      "required": [
+        "story_sections"
+      ]
+    },
+    "UpdateBookReq": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": " 作品名称"
+        },
+        "extra": {
+          "$ref": "#/definitions/mapstringinterface"
+        }
+      },
+      "title": "UpdateBookReq"
+    },
+    "UpdateChapterReq": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": " 章节标题"
+        },
+        "content": {
+          "type": "string",
+          "description": " 章节内容"
+        },
+        "rich_content": {
+          "type": "string",
+          "description": " 章节富文本内容"
+        }
+      },
+      "title": "UpdateChapterReq"
+    },
+    "UpdateChapterResp": {
+      "type": "object",
+      "properties": {
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "title": "UpdateChapterResp",
+      "required": [
+        "updated_at"
+      ]
+    },
+    "UpdateChaptersOrderReq": {
+      "type": "object",
+      "properties": {
+        "chapter_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "title": "UpdateChaptersOrderReq",
+      "required": [
+        "chapter_ids"
+      ]
+    },
+    "WorldViewCallBackReq": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/mapstringinterface",
+          "description": " 非必填 扩展信息"
+        },
+        "status": {
+          "type": "string",
+          "description": " 非必填 扩展信息"
+        }
+      },
+      "title": "WorldViewCallBackReq",
+      "required": [
+        "data",
+        "status"
+      ]
+    },
+    "WorldViewCallBackRsp": {
+      "type": "object",
+      "title": "WorldViewCallBackRsp"
+    },
+    "WorldViewReq": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "debug": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        }
+      },
+      "title": "WorldViewReq",
+      "required": [
+        "query"
+      ]
+    },
+    "WorldViewRsp": {
+      "type": "object",
+      "properties": {
+        "world_setting": {
+          "type": "string"
+        }
+      },
+      "title": "WorldViewRsp",
+      "required": [
+        "world_setting"
+      ]
+    },
+    "WriterEmptyResp": {
+      "type": "object",
+      "title": "WriterEmptyResp"
+    }
+  },
+  "securityDefinitions": {
+    "apiKey": {
+      "type": "apiKey",
+      "description": "Enter JWT Bearer token **_only_**",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}

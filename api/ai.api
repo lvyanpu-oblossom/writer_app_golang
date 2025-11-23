@@ -1,0 +1,547 @@
+syntax = "v1"
+
+type AIEmptyResp {
+}
+
+type (
+    // AI模型名称
+    ModelName {
+        Name string `json:"name"`
+    }
+
+    // AI续写请求
+    ContinuationReq {
+        BookType string `json:"book_type,optional,default=short"` // 小说类型 short 短篇
+        BookID      int64   `path:"book_id"`
+        ModelName   string   `path:"model_name"` //inspiration 灵感版 lightning 闪电版 deepseek DeepSeek
+        ChapterID   int64   `json:"chapter_id"`
+        ChapterContent string `json:"chapter_content"` // 章节内容
+        ContinuationPosition int `json:"continuation_position"` // 光标在纯文本格式内容的位置索引
+        NextStory   string   `json:"next_story"` //下文情节
+        WriteRequest string  `json:"write_request"` // 写作要求
+        Length      int      `json:"length"` // 1为short，2为middle，3为long
+        Stream      bool     `json:"stream"` // 是否流式返回
+        PreGenerateId int64 `json:"pre_generate_id,optional"` // 上次生成的id
+    }
+
+    // AI润色请求
+    PolishReq {
+        BookType string `json:"book_type,optional,default=short"` // 小说类型
+        BookID       int64   `path:"book_id"`
+        ModelName    string   `path:"model_name"` //inspiration 灵感版 lightning 闪电版 deepseek DeepSeek
+        Content      string   `json:"content"` // 润色内容
+        RewriteType  string   `json:"rewrite_type,optional"` // 灵异悬疑等类型...... 不传表示自定义
+        Prompt       string   `json:"prompt,optional"`      // 自定义润色指令
+        Shot         string   `json:"shot,optional"`        // 自定义润色模仿示例
+        Stream       bool     `json:"stream"` // 是否流式返回
+        PreGenerateId int64 `json:"pre_generate_id,optional"` // 上次生成的id
+    }
+
+    // AI扩写请求
+    ExpandReq {
+        BookType string `json:"book_type,optional,default=short"` // 小说类型 short 短篇 long 长篇
+        BookID       int64   `path:"book_id"`
+        ModelName    string   `path:"model_name"` //inspiration 灵感版 lightning 闪电版 deepseek DeepSeek
+        Content      string   `json:"content"` // 扩写内容
+        WriteRequest string  `json:"write_request"` // 写作要求
+        Stream       bool     `json:"stream"` // 是否流式返回
+        Length      int      `json:"length"` // 1为short，2为middle，3为long
+        PreGenerateId int64 `json:"pre_generate_id,optional"` // 上次生成的id
+    }
+
+    // AI历史查询请求
+    HistoryReq {
+        Type      string `path:"type"` // ai类型 continuation, polish
+        BookID    int64  `path:"book_id"`
+        Next      int    `form:"next,optional,default=0"`
+        PageSize  int    `form:"page_size,optional,default=20"` //每页条数
+    }
+
+    // AI内容点赞请求
+    LikeReq {
+        AiContentID int64  `path:"ai_content_id"`
+        Like        int    `json:"like"` // 0-无，1-like，2-dislike
+    }
+
+    // 单个模型生成内容
+    ModelContent {
+        Content string `json:"content"`
+        Like    int    `json:"like"`    // 0-无，1-like，2-dislike
+    }
+
+    // AI内容响应
+    AiContentResp {
+        Content string `json:"content"` // 流模式最后一条数据会多返回id字段即为当前ai内容的contentId
+    }
+
+    // AI历史记录项
+    HistoryItem {
+        ID          int64         `json:"id"`
+        BookID      int64         `json:"book_id"`
+        ModelName   string        `json:"model_name"`
+        Content     string        `json:"content"` // 模型产生的内容
+        Like        int           `json:"like"` // 0无，1-like， 2-dislike
+        CreatedAt   string        `json:"created_at"`
+        UpdateAt    string        `json:"update_at"`
+        Extra       string        `json:"extra"` // 额外信息    
+    }
+
+    // AI历史响应
+    HistoryResp {
+        History []HistoryItem `json:"history"`
+        Next    int           `json:"next"`
+    }
+
+     // AI大纲请求
+    OutlineReq {
+        BookID       int64   `path:"book_id"`
+        Tags []string `json:"tags,optional"` // [题材、情节。。。] 等标签放一个字段里
+        CustomDemand string `json:"custom_demand,optional"` // 自定义需求
+        BookType string `json:"book_type,optional,default=short"` // 小说类型 short 短篇 long 长篇
+        PreGenerateId int64 `json:"pre_generate_id,optional"` // ai重新生成内容时传入上次生成的ai内容id
+        Extra map[string]interface{} `json:"extra,optional"` // 扩展信息 { stream: false // 是否流模式, perspective: 'first'/'third' // 第一人称/第三人称}
+    }
+
+    GetChapterTextLongReq {
+        BookID int64 `path:"book_id"`
+        Debug  bool  `json:"debug,optional,default=false"` // 是否假数据
+    }
+
+    GetChapterTextLongResp {
+        ChapterTexts []ChapterTextInfo `json:"chapter_texts"`
+    }
+
+    ChapterTextInfo {
+        ID      string `json:"id"`
+        Chapter string `json:"chapter"`
+        Text    string `json:"text"`
+        Like    int    `json:"like"`
+        Status  string `json:"status"`
+    }
+
+    CreateChapterOutlineLongReq {
+        BookID   int64 `path:"book_id"`
+        BookType string `json:"book_type,optional,default=short"` // 小说类型
+        Extra map[string]interface{} `json:"extra,optional"` // 非必填 扩展信息
+        Debug bool `json:"debug,optional,default=false"`
+    }
+
+    CreateChapterOutlineLongResp {
+        Content string `json:"content"`
+        Id      int64  `json:"id"`
+        Status       string `json:"status"` // 非必填 扩展信息
+    }
+
+    CreateMaintextLongReq {
+        BookID       int64   `path:"book_id"`
+        Number int64 `json:"number"` // 生成第几章	必填
+        BookType string `json:"book_type,optional,default=short"` // 小说类型
+        Debug bool `json:"debug,optional,default=false"`
+    }
+
+    CreateMaintextLongResp {
+        ID      int64  `json:"id"`
+        Content string `json:"content"`
+        Status       string `json:"status"` // 非必填 扩展信息
+    }
+
+    // 创建章纲请求
+    CreateChapterOutlineReq {
+        Stream bool `json:"stream,optional,default=true"`
+        BookId string `path:"book_id"`
+        Outline string `json:"outline"` //大纲
+        SimpleBackground string `json:"simple_background,optional"` // 背景简介
+        BookType string `json:"book_type,optional,default=short"` // 小说类型 short 短篇 long 长篇
+        ParentInputId int64 `json:"parent_input_id,optional"` // 父任务id 如果大纲id有的话
+        PreGenerateId int64 `json:"pre_generate_id,optional"` // 重新生成时传入上次ai生成内容的id
+    }
+
+    CreateChapterOutlineResp {
+        Chapters []ChapterItem `json:"Chapters"`
+    }
+
+    ChapterItem {
+        Number string `json:"Number"` //第几章
+        Title string `json:"Title"` //章节标题
+        Summary string `json:"Summary"` //章纲
+    }
+    CharacterItem {
+        Number string `json:"Number"` //第几章
+        Name string `json:"Name"` //角色名称
+        Personality string `json:"personality"` //角色个性
+        LanguageStyle string `json:"language_style"` //语言风格
+    }
+
+    // 创建正文请求
+    CreateMaintextReq {
+        BookID       int64   `path:"book_id"`
+        Chapter []ChapterItem `json:"chapter"` // 章纲json
+        Outline string `json:"outline,optional"` //大纲
+        Character_Settings []CharacterItem `json:"Character_Settings,optional"` // 角色信息
+        TextPrev string `json:"text_prev,optional"` // ai生成的上一章正文 从第2章起生成时都要传入
+        WriteDemand string `json:"write_demand,optional"` // 写作要求
+        Number int64 `json:"Number"` // 生成第几章	必填
+        ExtBody map[string]interface{} `json:"ext_body,optional"` // 扩展信息
+        BookType string `json:"book_type,optional,default=short"` // 小说类型 short 短篇 long 长篇
+        ParentInputId int64 `json:"parent_input_id,optional"` // 父任务id 如果章纲id有的话
+        PreGenerateId int64 `json:"pre_generate_id,optional"` // 重新生成时传入上次ai生成内容的id
+    }
+
+    CreateMaintextBatchReq {
+        BookID       int64   `path:"book_id"`
+        
+        Stories []map[string]interface{} `json:"stories, optional"`
+        ExtBody map[string]interface{} `json:"ext_body,optional"` // 非必填 扩展信息
+        BookType string `json:"book_type"` // 小说类型
+    }
+
+    CreateMaintextBatchResp {
+        Success bool `json:"success"` // 启动任务成功
+    }
+    HandleStepChapterBatchReq {
+        BookID       int64   `path:"book_id"`
+        Extra map[string]interface{} `json:"extra, optional"` // 非必填 扩展信息
+    }
+    HandleStepChapterBatchResp {
+        Extra map[string]interface{} `json:"extra, optional"` // 非必填 扩展信息
+    }
+    GetStroiesBatchReq {
+        BookID       int64   `path:"book_id"`
+        Stories []map[string]interface{} `json:"stories"`
+    }
+    GetStroiesBatchResp {
+        Success bool `json:"success"` // 启动任务成功
+    }
+    EventTrackReq {
+        AiContentID int64 `path:"ai_content_id"`
+        Extra map[string]interface{} `json:"extra"` // 扩展信息 `applied` // 是否应用
+    }
+    EventTrackResp {
+        Success bool `json:"success"` // 启动任务成功
+    }
+    GetMaintextBatchReq {
+        BookID       int64   `path:"book_id"`
+        Stories []string `json:"stories"`
+    }
+    GetMaintextBatchResp {
+        Success bool `json:"success"` // 启动任务成功
+    }
+    InspirationReq {
+        BookID       int64   `path:"book_id"`
+    }
+
+    InspirationResp {
+        Inspiration string `json:"inspiration"`
+    }
+
+    WorldViewReq {
+        BookID       int64   `path:"book_id"`
+        Query string `json:"query"`
+        Debug bool `json:"debug,optional,default=false"`
+    }
+
+    WorldViewRsp {
+        WorldSetting string `json:"world_setting"`
+    }
+
+    // 故事阶段请求
+    StagesReq {
+        BookID       int64   `path:"book_id"`
+        WorldSetting string `json:"world_setting"`
+        Debug bool `json:"debug,optional,default=false"` // 是否返回假数据
+    }
+
+    // 故事阶段响应
+    StagesRsp {
+        StorySections []string `json:"story_sections"` // 故事的所有阶段描述
+    }
+
+    OutlineCallbackReq {
+        BookID     int64                    `path:"book_id"`
+        Status     string                   `json:"status,optional"` // failed/success, web端判断failed则认为该次生成失败
+        Data       OutlineCallbackData      `json:"data,optional"`
+    }
+
+    OutlineCallbackData {
+        StoryCharacterData map[string]interface{} `json:"story_character_data,optional"` // 世界内部数据结构信息，不展示给用户
+        WorldData         map[string]interface{} `json:"world_data,optional"`          // 世界内部数据结构信息，不展示给用户
+        EngineData        map[string]interface{} `json:"engine_data,optional"`         // 推理引擎内部数据结构信息，不展示给用户
+        SectionOutline    []SectionInfo          `json:"section_outline,optional"`     // 所有卷纲（包含当前卷纲的角色卡信息）
+    }
+
+    SectionInfo {
+        Outline    string                   `json:"outline"`    // 拼接好的内容
+        Characters []map[string]interface{} `json:"characters"` // PlayerData数组
+    }
+
+    OutlineCallbackRsp {
+        Success bool `json:"success"` 
+    }
+
+
+    SaveAIContentReq {
+        BookID       int64   `path:"book_id"`
+        ContentId int64 `path:"content_id"`
+        Extra map[string]interface{} `json:"extra,optional"` // 非必填 扩展信息
+    }
+
+    SaveAIContentRsp {
+        Success bool `json:"success"` // 故事的所有阶段描述
+    }
+
+
+    GetAIContentReq {
+        BookID       int64   `path:"book_id"`
+        ContentId int64 `path:"content_id"`
+    }
+
+    GetAIContentRsp {
+        ID      string `json:"id"`
+        Chapter string `json:"chapter"`
+        Text    string `json:"text"`
+        Like    int    `json:"like"`
+        Status  string `json:"status"`
+    }
+
+
+    WorldViewCallBackReq {
+        BookID       int64   `path:"book_id"`
+        Data         map[string]interface{} `json:"data"` // 非必填 扩展信息
+        Status       string `json:"status"` // 非必填 扩展信息
+    }
+
+    WorldViewCallBackRsp {
+        
+    }
+
+    StagesCallBackReq {
+        BookID       int64   `path:"book_id"`
+        Data         map[string]interface{} `json:"data"` // 非必填 扩展信息
+        Status       string `json:"status"` // 非必填 扩展信息
+    }
+
+    StagesCallBackRsp {
+
+    }
+
+    CreateChapterOutlineLongCallBackReq {
+        ContentID       int64   `path:"content_id"`
+        Data         map[string]interface{} `json:"data"` // 非必填 扩展信息
+        Status       string `json:"status"` // 非必填 扩展信息
+    }
+
+    CreateChapterOutlineLongCallBackRsp {
+        
+    }
+
+    CreateTextLongCallBackReq {
+        ContentID       int64   `path:"content_id"`
+        Data         map[string]interface{} `json:"data"` // 非必填 扩展信息
+        Status       string `json:"status"` // 非必填 扩展信息
+    }
+
+    CreateTextLongCallBackRsp {
+        
+    }
+
+    AssistantReq {
+        BookID       int64   `path:"book_id"`
+        ModelName    string   `path:"model_name"`  //inspiration //灵感版 lightning //闪电版 deepseek //DeepSeek  literary // 文思版
+        Content      string   `json:"content"` // 内容
+        BookType string `json:"book_type,optional,default=short"` // short|long
+    }
+
+    // AI内容响应
+    AssistantRsp {
+        Content string `json:"content"`
+        Id int `json:"id"` //只在最后一条时额外返回这条内容的id 用于后续点赞等
+    }
+
+    AssistantHistoryReq {
+        BookID    int64  `path:"book_id"`
+        From      int64    `form:"from,optional,default=0"` // 第一次查询为0 查询id的起始
+        PageSize  int    `form:"page_size,optional,default=10"` // 每页条数
+    }
+
+    AssistantHistoryResp {
+        Next    int                `json:"next"` // 下一页时next的传值
+        History []AssistantMessage `json:"history"`
+    }
+
+    AssistantMessage {
+        ID      int64  `json:"id"`
+        Role    string `json:"role"` // user-用户, assistant-ai助手
+        Content string `json:"content"`
+        Like    int    `json:"like,omitempty"` // 0-无状态，1-点赞，2-点踩，仅assistant角色消息有此字段
+        ModelType string `json:"model_type"` // inspiration //灵感版 lightning //闪电版 deepseek //DeepSeek  literary // 文思版
+    }
+
+    AssistantLikeReq {
+        BookID    int64  `path:"book_id"`
+        ID   int64 `path:"id"`
+        Like int   `json:"like"` // 0-取消点赞/点踩，1-点赞，2-点踩
+    }
+
+    // 重新生成
+    AssistantRegenerateReq {
+        BookID       int64   `path:"book_id"`
+        RegenerateId int64 `json:"regenerate_id"` // 不是AI回答的内容id，而是相对应的用户问话的内容id
+        BookType string `json:"book_type,optional,default=short"` // short|long
+    }
+
+    // AI内容响应
+    AssistantRegenerateRsp {
+        Content string `json:"content"`
+    }
+
+    BookPublishReq {
+        BookID int64 `path:"book_id"`
+        BookType string `json:"book_type,optional,default=short"` // short|long
+        Name string `json:"name"`
+        Tags []string `json:"tags"`
+        Cover string `json:"cover"`
+        PublishChangeType     string      `json:"publish_change_type,optional"`      // 发布改动类型：typos 仅修正错别字/标点/语句不通，details 修改剧情细节，plot 调整人设/剧情走向，other 其他
+        PublishChangeDesc     string      `json:"publish_change_desc,optional"`      // 发布改动说明
+    }
+    BookPublishRsp {
+
+    }
+
+    AutoPublishReq {
+        BookName string `json:"book_name"`
+        Tags []string `json:"tags"`
+        AutoKey string `json:"auto_key"`
+    }
+
+    AutoPublishRsp {
+        OriginBookId int64 `json:"origin_book_id"`
+    }
+)
+
+@server(
+    group: ai
+    middleware: AuthMiddleware
+)
+service writer-api {
+    @doc "AI续写"
+    @handler AiContinuation
+    post /writer/book/:book_id/ai/continuation/:model_name (ContinuationReq) returns (AiContentResp)
+
+    @doc "AI润色"
+    @handler AiPolish
+    post /writer/book/:book_id/ai/polish/:model_name (PolishReq) returns (AiContentResp)
+
+    @doc "AI扩写"
+    @handler AiExpand
+    post /writer/book/:book_id/ai/expand/:model_name (ExpandReq) returns (AiContentResp)
+
+    @doc "AI历史查询"
+    @handler AiHistory
+    get /writer/book/:book_id/ai/history/:type (HistoryReq) returns (HistoryResp)
+
+    @doc "AI内容点赞/踩"
+    @handler AiLike
+    post /writer/book/ai/:ai_content_id/like (LikeReq) returns (AIEmptyResp)
+
+    @doc "AI大纲"
+    @handler AiOutLine
+    post /writer/book/:book_id/ai/outline (OutlineReq) returns (AiContentResp)
+
+    @doc "获取章纲正文"
+    @handler GetChapterTextLong
+    get /writer/book/:book_id/ai/chapter_text_long (GetChapterTextLongReq) returns (GetChapterTextLongResp)
+
+    @doc "生成章纲Long"
+    @handler CreateChapterOutlineLong
+    post /writer/book/:book_id/ai/chapter_outline_long (CreateChapterOutlineLongReq) returns (CreateChapterOutlineLongResp)
+
+    @doc "生成正文Long"
+    @handler CreateMaintextLong
+    post /writer/book/:book_id/ai/main_text_long (CreateMaintextLongReq) returns (CreateMaintextLongResp)
+
+    @doc "生成章纲"
+    @handler CreateChapterOutline
+    post /writer/book/:book_id/ai/chapter_outline (CreateChapterOutlineReq) returns (CreateChapterOutlineResp)
+
+    @doc "生成正文"
+    @handler CreateMaintext
+    post /writer/book/:book_id/ai/main_text (CreateMaintextReq) returns (AiContentResp)
+
+    @doc "批量生成正文(自传)"
+    @handler CreateMaintextBatch
+    post /writer/book/:book_id/ai/main_text_batch(CreateMaintextBatchReq) returns (CreateMaintextBatchResp)
+
+    @doc "(同步)批量生成正文(自传)"
+    @handler CreateMaintextBatchSync
+    post /writer/book/:book_id/ai/main_text_batch_sync(CreateMaintextBatchReq) returns (CreateMaintextBatchResp)
+
+    @doc "事件埋点"
+    @handler EventTrack
+    patch /writer/book/ai/:ai_content_id(EventTrackReq) returns (EventTrackResp)
+    @doc "AI生成灵感"
+    @handler Inspiration
+    post /writer/book/:book_id/ai/inspiration(InspirationReq) returns (InspirationResp)
+
+    @doc "生成世界观"
+    @handler WorldView
+    post /writer/book/:book_id/ai/world_view(WorldViewReq) returns (WorldViewRsp)
+
+    @doc "生成故事阶段"
+    @handler Stages
+    post /writer/book/:book_id/ai/stages(StagesReq) returns (StagesRsp)
+
+    
+    @handler SaveAIContent
+    patch /writer/book/:book_id/ai/content/:content_id(SaveAIContentReq) returns (SaveAIContentRsp)
+
+    @handler GetAIContent
+    get /writer/book/:book_id/ai/content/:content_id(GetAIContentReq) returns (GetAIContentRsp)
+
+     @doc "AI生成篇章回调接口"
+    @handler OutlineCallback
+    post /writer/book/:book_id/ai/outline/callback(OutlineCallbackReq) returns (OutlineCallbackRsp)
+    @handler WorldViewCallBack
+    post /writer/book/:book_id/ai/world_view/callback(WorldViewCallBackReq) returns (WorldViewCallBackRsp)
+    @handler StagesCallBack
+    post /writer/book/:book_id/ai/stages/callback(StagesCallBackReq) returns (StagesCallBackRsp)
+    @handler CreateChapterOutlineLongCallBack
+    post /writer/book/:content_id/ai/chapter_outline/callback(CreateChapterOutlineLongCallBackReq) returns (CreateChapterOutlineLongCallBackRsp)
+    @handler CreateTextLongCallBack
+    post /writer/book/:content_id/ai/main_text/callback(CreateTextLongCallBackReq) returns (CreateTextLongCallBackRsp)
+
+    @doc "AI助手初次生成"
+    @handler Assistant
+    post /writer/book/:book_id/ai/assistant/:model_name(AssistantReq) returns (AssistantRsp)
+
+    @doc "AI助手历史记录"
+    @handler AssistantHistory
+    get /writer/book/:book_id/ai/assistant/history(AssistantHistoryReq) returns (AssistantHistoryResp)
+
+    @doc "点赞/点踩AI生成内容"
+    @handler AssistantLike
+    post /writer/book/:book_id/ai/assistant/:id/like(AssistantLikeReq) returns (AIEmptyResp)
+
+    @doc "AI助手重新生成"
+    @handler AssistantRegenerate
+    post /writer/book/:book_id/ai/assistant/regenerate(AssistantRegenerateReq) returns (AssistantRegenerateRsp)
+
+    @doc "小说发布"
+    @handler BookPublish
+    post /writer/book/:book_id/publish (BookPublishReq) returns (BookPublishRsp)
+}
+
+@server(
+    group: ai
+)
+
+service writer-api {
+    @doc "批量生成正文(长篇)"
+    @handler HandleStepChapterBatch
+    post /writer/book/:book_id/ai/main_text_batch_long(HandleStepChapterBatchReq) returns (HandleStepChapterBatchResp)
+    @handler GetStroiesBatch
+    post /writer/book/:book_id/ai/get_stories(GetStroiesBatchReq) returns (GetStroiesBatchResp)
+    @handler GetMaintextBatch
+    post /writer/book/:book_id/ai/get_maintext(GetMaintextBatchReq) returns (GetMaintextBatchResp)
+    @handler AutoPublish
+    post /writer/book/auto_publish(AutoPublishReq) returns (BookPublishRsp)
+}

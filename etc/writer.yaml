@@ -1,0 +1,65 @@
+Name: writer
+Host: 0.0.0.0
+Port: 9000
+Timeout: 600000 #10分钟
+
+Timezone: UTC
+
+MySQLConf:
+  Host: 123.57.68.115
+  Port: 3306
+  Database: PandaWriter
+  User: lf
+  Password: Lf123!@#
+  SSLMode: disable
+  MaxOpenConns: 10
+  MaxIdleConns: 5
+  ConnMaxLifetime: 36000
+
+AuthConf:
+  AccessSecret: "3b4a793b52ef6008ecf050eaa91efcbf"
+  ExpireHours: 500000 # token 有效期
+  TokenType: "Bearer"
+
+APIKey: "CTPPtOrbOhxCNKQ-bqBho7vVSnME-aRNVZLe-_hx4r9"
+
+ModelConf:
+  ModelUrl: "http://123.57.68.115:7001"
+  LongBookModalUrl: "http://47.88.6.140:8000"
+  StoriesModelUrl: "http://123.57.68.115:7004" # 获取故事的模型
+  FuncDeployUrl: "https://writer-app-writer-service-wuktcumpxf.cn-shanghai.fcapp.run"
+  AiReoptimizeUrl: "https://sd3b01hnitqkq7brr5g3g.apigateway-cn-beijing.volceapi.com"
+
+AppBaseService:
+  URL: https://appbase-app-appbase-service-mjgmwlgems.cn-shanghai.fcapp.run
+
+WriterService:
+  URL: https://writer-app-writer-service-wuktcumpxf.cn-shanghai.fcapp.run
+
+ZhiZhiService:
+  URL: https://zhizhi-admin-zhizhi-service-zveyadnbji.cn-shanghai.fcapp.run
+  Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ6aGl6aGlhZG1pbiIsImV4cCI6NDkwNjgzODgyMCwiaWF0IjoxNzUzMjM4ODIwLCJzdWIiOiJmMDhmNWE1MjU3MDQyMTFjMDZmMzJhMmY4MzQyMTU5YiJ9.HUNUwl1nfy9d1IvhFZhvmTfcRBJtGVfUZfdPSJxcOGo
+
+LLMApi:
+  # 国内模型
+  Domestic:
+    Key: "sk-xMZESaBlF4Gn1771D90b7bCeB56d49A995207a473b062dEd"
+    Url: "http://47.88.6.140:3000/v1/chat/completions"
+  # 国外模型
+  OverSeas:
+    Key: "1233"
+    Url: "wwwwww"
+
+AssistantModel:
+  inspiration:
+    Model: "claude-3-5-haiku-20241022"
+    Region: "Domestic"
+  lightning:
+    Model: "gemini-1.5-pro"
+    Region: "Domestic"
+  deepseek:
+    Model: "Doubao-DeepSeek-R1"
+    Region: "Domestic"
+  literary:
+    Model: "doubao-lite-32k"
+    Region: "Domestic"

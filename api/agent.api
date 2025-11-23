@@ -1,0 +1,124 @@
+syntax = "v1"
+
+type (
+    // 创建角色智能体请求
+    AgentCreateReq {
+        Name  string `json:"name"`  // 名称
+        Type  string `json:"type"`  // 类型：original 原创；fanfic 同人；unoriginal 非原创
+        Sex   string `json:"sex"`   // 性别
+        DraftStatus   int `json:"draft_status"`   // 1草稿 0非草稿
+        Extra map[string]interface{} `json:"extra"` // json数据
+    }
+    
+    // 创建角色智能体响应
+    AgentCreateResp {
+        Id    int `json:"id"`    // ID
+    }
+    
+    // 更新角色智能体请求
+    AgentUpdateReq {
+        Id    int `path:"id"`    // ID
+        Name  string `json:"name"`  // 名称
+        Type  string `json:"type"`  // 类型：original 原创；fanfic 同人；unoriginal 非原创
+        Sex   string `json:"sex"`   // 性别
+        DraftStatus   int `json:"draft_status"`   // 1草稿 0非草稿
+        Extra map[string]interface{} `json:"extra"` // json数据
+    }
+    
+    // 更新角色智能体响应
+    AgentUpdateResp {
+    }
+    
+    // 获取角色智能体详情请求
+    AgentDetailReq {
+        Id int `path:"id"` // ID
+    }
+    
+    // 角色智能体信息
+    AgentInfo {
+        Id    int                 `json:"id"`    // ID
+        Name  string                 `json:"name"`  // 名称
+        Type  string                 `json:"type"`  // 类型：original 原创；fanfic 同人；unoriginal 非原创
+        Sex   string                 `json:"sex"`   // 性别
+        Extra map[string]interface{} `json:"extra"` // json数据
+    }
+    
+    // 获取角色智能体详情响应
+    AgentDetailResp {
+        Agent AgentInfo `json:"agent"`
+    }
+    
+    // 删除角色智能体请求
+    AgentDeleteReq {
+        Id int `path:"id"` // ID
+    }
+    
+    // 删除角色智能体响应
+    AgentDeleteResp {
+    }
+    
+    // 角色智能体列表请求
+    AgentListReq {
+        Page int `form:"page,optional,default=1"` // 页码
+        Limit int `form:"limit,optional,default=20"` // 每页条数
+        Name string `form:"name,optional"` // 角色名称或者ID 角色ID和角色名称放在一个搜索框中，用户在这个输入框中输入的内容搜索ID or name
+        Sex string `form:"sex,optional"` // 性别 male 男性 female 女性 other 其他
+    }
+    
+    // 角色智能体列表项
+    AgentItem {
+        Id    int                 `json:"id"`    // ID
+        Name  string                 `json:"name"`  // 名称
+        Type  string                 `json:"type"`  // 类型：original 原创；fanfic 同人；unoriginal 非原创
+        Sex   string                 `json:"sex"`   // 性别
+        Extra map[string]interface{} `json:"extra"` // json数据
+        DraftStatus   int            `json:"draft_status"`   // 1草稿 0非草稿
+        UpdateAt    string        `json:"update_at"`
+    }
+    
+    // 角色智能体列表响应
+    AgentListResp {
+        Total int64       `json:"total"` // 总条数
+        MaleCount int64    `json:"male_count"` // 男性数量
+        FemaleCount int64  `json:"female_count"` // 女性数量
+        OtherCount int64   `json:"other_count"` // 其他数量
+        Data  []AgentItem `json:"data"`  // agent列表
+    }
+    
+    // AI优化请求
+    AgentReoptimizeReq {
+        WriteMode map[string]interface{} `json:"write_mode"` // 写作模式
+    }
+    
+    // AI优化响应
+    AgentReoptimizeResp {
+        WriteMode map[string]interface{} `json:"write_mode"` // 写作模式
+    }
+)
+
+@server(
+    group: agent
+    middleware: AuthMiddleware
+)
+service writer-api {
+    @handler AgentCreate
+    post /writer/agent/create (AgentCreateReq) returns (AgentCreateResp)
+    
+    @handler AgentUpdate
+    post /writer/agent/:id/update (AgentUpdateReq) returns (AgentUpdateResp)
+    
+    @handler AgentDetail
+    get /writer/agent/:id (AgentDetailReq) returns (AgentDetailResp)
+    
+    @handler AgentDelete
+    post /writer/agent/:id/delete (AgentDeleteReq) returns (AgentDeleteResp)
+    
+    @handler AgentList
+    get /writer/agent/list (AgentListReq) returns (AgentListResp)
+
+    @handler AgentReoptimize
+    post /writer/agent/ai/reoptimize (AgentReoptimizeReq) returns (AgentReoptimizeResp)
+
+    @handler AgentOptimize
+    post /writer/agent/ai/optimize
+}
